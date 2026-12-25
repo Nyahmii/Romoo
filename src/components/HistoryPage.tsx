@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { DailyCheckIn, SleepLog, Movement, Goal, Hobby } from '../types';
 import { format, parseISO } from 'date-fns';
+import { sleepHours } from '../utils/sleep';
 import { Clock, Heart, Moon, Zap, Target } from 'lucide-react';
 
 interface HistoryPageProps {
@@ -64,10 +65,11 @@ export default function HistoryPage({ checkIns, sleepLogs, movements, goals }: H
     return (
       <div className="space-y-3">
         {sleepLogs.map(sl => {
-          const [bh, bm] = sl.bedtime.split(':').map(Number);
-          const [wh, wm] = sl.wakeTime.split(':').map(Number);
-          let hours = (wh * 60 + wm - bh * 60 - bm) / 60;
-          if (hours < 0) hours += 24;
+          // Newer logs hold sleep blocks; older ones hold a single bedtime and wake time.
+          const blocks = sl.segments ?? [];
+          const bedtime = blocks[0]?.start ?? sl.bedtime ?? '–';
+          const wakeTime = blocks[blocks.length - 1]?.end ?? sl.wakeTime ?? '–';
+          const hours = sleepHours(sl);
 
           return (
             <div key={sl.id} className="bg-white rounded-xl p-4 border border-gray-100 shadow-sm">
@@ -78,11 +80,11 @@ export default function HistoryPage({ checkIns, sleepLogs, movements, goals }: H
               <div className="grid grid-cols-3 gap-3 text-center">
                 <div>
                   <p className="text-xs text-gray-400">Bedtime</p>
-                  <p className="font-medium text-gray-700">{sl.bedtime}</p>
+                  <p className="font-medium text-gray-700">{bedtime}</p>
                 </div>
                 <div>
                   <p className="text-xs text-gray-400">Wake</p>
-                  <p className="font-medium text-gray-700">{sl.wakeTime}</p>
+                  <p className="font-medium text-gray-700">{wakeTime}</p>
                 </div>
                 <div>
                   <p className="text-xs text-gray-400">Duration</p>

@@ -21,8 +21,8 @@ This guide explains how to create and distribute ROMO APK releases.
 ### For Developers (Building the APK)
 
 #### Prerequisites
-- Node.js 18+
-- Java JDK 17+
+- Node.js 22+
+- Java JDK 21+
 - Android Studio (optional, for advanced builds)
 
 #### Build Steps

@@ -6,9 +6,19 @@ on:
       - 'v*'
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    # With these repository secrets set, the build is signed with ROMO's own key and
+    # can update installed copies. Without them it makes a test APK and never releases it,
+    # because phones refuse an update signed with a different key.
+    env:
+      ROMO_KEYSTORE_BASE64: ${{ secrets.ROMO_KEYSTORE_BASE64 }}
+      ROMO_STORE_PW: ${{ secrets.ROMO_STORE_PW }}
+      ROMO_KEY_PW: ${{ secrets.ROMO_KEY_PW }}
     
     steps:
     - name: Checkout code
@@ -17,14 +27,14 @@ jobs:
     - name: Setup Node.js
       uses: actions/setup-node@v4
       with:
-        node-version: '20'
+        node-version: '22'
         cache: 'npm'
 
     - name: Setup Java JDK
       uses: actions/setup-java@v4
       with:
         distribution: 'temurin'
-        java-version: '17'
+        java-version: '21'
 
     - name: Install dependencies
       run: npm ci
@@ -32,24 +42,32 @@ jobs:
     - name: Build web app
       run: npm run build
 
-    - name: Add Android platform
-      run: npx cap add android
-
     - name: Sync web assets
       run: npx cap sync android
 
     - name: Make gradlew executable
       run: chmod +x android/gradlew
 
-    - name: Build Debug APK
+    - name: Build APK
+      id: build
       run: |
         cd android
-        ./gradlew assembleDebug
+        if [ -n "$ROMO_KEYSTORE_BASE64" ]; then
+          export ROMO_KEYSTORE="$RUNNER_TEMP/romo-release.keystore"
+          echo "$ROMO_KEYSTORE_BASE64" | base64 -d > "$ROMO_KEYSTORE"
+          ./gradlew assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/ROMO.apk"
+          echo "signed=true" >> $GITHUB_OUTPUT
+        else
+          ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/ROMO.apk"
+          echo "signed=false" >> $GITHUB_OUTPUT
+        fi
 
     - name: Get APK info
       id: apk_info
       run: |
-        APK_PATH="android/app/build/outputs/apk/debug/app-debug.apk"
+        APK_PATH="$RUNNER_TEMP/ROMO.apk"
         APK_SIZE=$(du -h "$APK_PATH" | cut -f1)
         echo "apk_path=$APK_PATH" >> $GITHUB_OUTPUT
         echo "apk_size=$APK_SIZE" >> $GITHUB_OUTPUT
@@ -63,7 +81,7 @@ jobs:
         retention-days: 30
 
     - name: Create Release
-      if: startsWith(github.ref, 'refs/tags/')
+      if: startsWith(github.ref, 'refs/tags/') && steps.build.outputs.signed == 'true'
       uses: softprops/action-gh-release@v1
       with:
         files: ${{ steps.apk_info.outputs.apk_path }}
@@ -71,12 +89,7 @@ jobs:
         body: |
           ## 🦦 ROMO ${{ steps.apk_info.outputs.version }}
           
-          ### What's New
-          - AI-powered recipe generation (Local LLM)
-          - Comprehensive statistics with visual charts
-          - PIN protection for security
-          - Web recipe search integration
-          - Improved mobile experience
+          See CHANGELOG.md for what changed.
           
           ### Installation
           1. Download the APK file below
@@ -86,20 +99,16 @@ jobs:
           
           ### APK Info
           - **Size**: ${{ steps.apk_info.outputs.apk_size }}
-          - **Type**: Debug build (unsigned)
-          - **Min Android**: 5.0 (API 21)
-          - **Target Android**: 14 (API 34)
+          - **Min Android**: 7.0 (API 24)
           
           ### Features
           - ✅ Daily check-ins & mood tracking
           - ✅ Sleep & movement tracking
           - ✅ Goals & habits management
-          - ✅ Recipe library with AI generation
+          - ✅ Recipe search and personal recipes
           - ✅ Statistics & analytics
           - ✅ 100% local - no accounts needed
           - ✅ Optional PIN protection
-          
-          **Note**: This is a debug build. For production use, build a signed release APK.
         draft: false
         prerelease: false
       env:

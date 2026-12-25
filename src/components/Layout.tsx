@@ -45,7 +45,7 @@ export default function Layout({ children, currentPage, setCurrentPage, profileN
         style={{ height: 'var(--romo-safe-top)' }}
       />
       <UpdateBanner />
-      <header className="romo-header border-b border-amber-100 sticky top-0 z-50">
+      <header className="romo-header border-b border-amber-100 sticky z-50" style={{ top: 'var(--romo-safe-top)' }}>
         <div className="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="text-2xl">🦦</span>

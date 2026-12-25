@@ -1,3 +1,4 @@
+import { sleepHours } from '../utils/sleep';
 import { useState } from 'react';
 import {
   ResponsiveContainer,
@@ -125,7 +126,7 @@ export default function StatsPage() {
   });
   const sleepMonth = MONTHS.map((name, mi) => {
     const logs = sleepLogs.filter(l => l.date && l.date.startsWith(yPrefix + '-' + pad(mi + 1)));
-    const hrs = logs.map(l => { const b = (l.bedtime || '0:0').split(':').map(Number); const w = (l.wakeTime || '0:0').split(':').map(Number); return (((w[0] * 60 + w[1]) - (b[0] * 60 + b[1]) + 1440) % 1440) / 60; });
+    const hrs = logs.map(sleepHours);
     return { name, hours: hrs.length ? Math.round((hrs.reduce((a, b) => a + b, 0) / hrs.length) * 10) / 10 : 0, goal: 8 };
   });
   const moveMonth = MONTHS.map((name, mi) => ({ name, minutes: movements.filter(m => m.date && m.date.startsWith(yPrefix + '-' + pad(mi + 1))).reduce((a, m) => a + (m.duration || 0), 0) }));

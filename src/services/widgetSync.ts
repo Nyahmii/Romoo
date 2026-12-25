@@ -40,6 +40,6 @@ export async function syncWidget() {
       });
     }
     const snapshot = { goals, streak, medPct: sched ? Math.round((100 * taken) / sched) : 0, updated: fmt(new Date()) };
-    await Filesystem.writeFile({ path: 'widget-snapshot.json', data: JSON.stringify(snapshot), directory: Directory.Documents, recursive: true });
+    await Filesystem.writeFile({ path: 'widget-snapshot.json', data: JSON.stringify(snapshot), directory: Directory.Data, recursive: true });
   } catch { /* ignore */ }
 }

@@ -13,6 +13,7 @@ import TrickLibraryPage from './components/TrickLibraryPage';
 import StatsPage from './components/StatsPage';
 import Onboarding from './components/Onboarding';
 import LockScreen from './components/LockScreen';
+import { syncWidget } from './services/widgetSync';
 
 type Freq = 'daily' | 'weekly' | 'biweekly' | 'monthly';
 interface Med { id: string; name: string; emoji: string; dose: string; pillsLeft: number | null; refillAt: number; start: string; end: string; freq: Freq; times: string[]; weekdays: number[]; monthDay: number; remind: boolean; note: string; }
@@ -21,6 +22,7 @@ interface Intake { medId: string; date: string; time: string; status: 'taken' | 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<Page>('dashboard');
   const [isLocked, setIsLocked] = useState(false);
+  const [, refreshDay] = useState(0);
   const [profile, setProfile] = useLocalStorage<UserProfile>('romo-profile', {
     name: '',
     hasCompletedOnboarding: false,
@@ -40,6 +42,18 @@ export default function App() {
       setIsLocked(true);
     }
   }, [profile.pin, profile.hasCompletedOnboarding]);
+
+  // Keep the home-screen widget's snapshot fresh.
+  useEffect(() => {
+    void syncWidget();
+    const onVisibility = () => {
+      void syncWidget();
+      // The app can stay open overnight, so redraw with the right "today" on return.
+      if (document.visibilityState === 'visible') refreshDay((n) => n + 1);
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => document.removeEventListener('visibilitychange', onVisibility);
+  }, [currentPage, checkIns, meds, intakes]);
 
   const handleUnlock = () => {
     setIsLocked(false);

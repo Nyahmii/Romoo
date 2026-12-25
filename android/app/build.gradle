@@ -7,8 +7,8 @@ android {
         applicationId "com.romo.wellness"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 16
-        versionName "1.10.5"
+        versionCode 17
+        versionName "1.10.6"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -18,7 +18,7 @@ android {
     }
     signingConfigs {
         release {
-            storeFile file(System.getProperty('user.home') + '/romo-release.keystore')
+            storeFile file(System.getenv('ROMO_KEYSTORE') ?: System.getProperty('user.home') + '/romo-release.keystore')
             storePassword System.getenv('ROMO_STORE_PW')
             keyAlias 'romo'
             keyPassword System.getenv('ROMO_KEY_PW')

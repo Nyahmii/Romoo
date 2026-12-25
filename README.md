@@ -82,7 +82,7 @@ Your check-ins, meds, recipes & goals stay safe through every update. 💛
 
 ## 🛠️ Build It Yourself
 
-**You need:** Node.js 18+, Android Studio (with JDK 17), Git.
+**You need:** Node.js 22+, Android Studio (with JDK 21), Git.
 
 ```bash
 git clone https://github.com/Nyahmii/Romoo.git

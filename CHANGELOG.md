@@ -5,6 +5,17 @@ All notable changes to ROMO will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.10.6] - 2026-12-25
+
+### Fixed
+- Moonlight (dark mode) now covers every page, card, form, chart and the lock and welcome screens. Typed text was invisible in forms before
+- Opening Sleep in History crashed the app when a log was made of sleep blocks
+- Stats counted those same sleep logs as 0 hours
+- The home-screen widget never received data
+- The header slid under the status bar while scrolling
+- "Today" now updates when the app stays open overnight
+- The GitHub build used Node and Java versions too old for Capacitor 8
+
 ## [2.0.0] - 2025-02-02
 
 ### Added

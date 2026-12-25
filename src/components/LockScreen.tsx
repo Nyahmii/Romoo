@@ -38,7 +38,7 @@ export default function LockScreen({ pin, onUnlock }: LockScreenProps) {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-amber-50 via-orange-50 to-teal-50 flex items-center justify-center p-4">
+    <div className="romo-app min-h-screen flex items-center justify-center p-4">
       <div className={`max-w-sm w-full ${shake ? 'animate-shake' : ''}`}>
         <div className="bg-white rounded-3xl shadow-xl p-8 text-center">
           {/* Lock Icon */}
