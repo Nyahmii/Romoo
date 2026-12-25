@@ -12,6 +12,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(RomoFileSaverPlugin.class);
+        registerPlugin(RomoBiometricPlugin.class);
         super.onCreate(savedInstanceState);
 
     }

@@ -8,6 +8,7 @@ import { StatusBar, Style } from '@capacitor/status-bar';
 import ReactDOM from 'react-dom/client';
 import App from './App';
 import './index.css';
+import { upgradeOldPin } from './services/appLock';
 import { applyTheme, getTheme } from './services/theme';
 
 applyTheme(getTheme());
@@ -21,8 +22,13 @@ if (Capacitor.isNativePlatform()) {
   });
 }
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-);
+// A PIN saved by an older version is swapped for a hash before anything is drawn.
+upgradeOldPin()
+  .catch((error) => console.warn('Could not upgrade the saved PIN:', error))
+  .finally(() => {
+    ReactDOM.createRoot(document.getElementById('root')!).render(
+      <React.StrictMode>
+        <App />
+      </React.StrictMode>
+    );
+  });

@@ -57,8 +57,8 @@ Pick one in **Settings → ROMO Theme**. Moonlight is the dark mode, and it cove
 ## 🔒 Free and Private, Always
 
 - **Free:** no ads, subscriptions or paid features, and the code is open source (MIT).
-- **Private:** your check-ins, meds, sleep and goals are saved on your phone. There is no account, and nothing you log is sent anywhere.
-- **Yours:** export a backup whenever you like. The file isn't encrypted and includes your PIN, so keep it somewhere private.
+- **Private:** your check-ins, meds, sleep and goals are saved on your phone. There is no account, and nothing you log is sent anywhere. From v1.12.0, Android's Google cloud backup is turned off for Romo too.
+- **Yours:** export a backup whenever you like, locked with a password only you know. Romo can remind you when it's time for a new one.
 
 Romo goes online for two things only:
 
@@ -99,7 +99,7 @@ Your check-ins, meds, recipes & goals stay safe through every update. 💛
 - 📈 **Stats** — charts for mood, sleep, movement & med adherence
 - 🛹 **Tricks** — branch any skill into smaller ones and tick them off
 - 📱 **Home-screen widget** — your streak, goals and meds at a glance
-- 🔐 **Privacy** — optional PIN lock, plus backup and restore
+- 🔐 **Privacy** — optional PIN, fingerprint or face unlock, plus encrypted backups
 
 ---
 

@@ -5,6 +5,21 @@ All notable changes to ROMO will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.12.0] - 2026-12-25
+
+### Added
+- Encrypted backups (AES-256), opened with a password you choose
+- Fingerprint or face unlock, next to the PIN
+- Backup reminders: weekly, monthly or never
+- "Undo last restore", available for 7 days
+
+### Changed
+- The PIN is stored as a salted hash, not as readable text. An existing PIN keeps working
+- Five wrong PINs start a wait, which grows with each further try
+- The app locks again after a minute in the background, and keeps a half-written entry
+- Backups no longer include the PIN
+- Android's cloud backup is turned off for the app, so entries stay on the phone. Moving directly to a new phone still works on Android 12 and newer
+
 ## [1.10.6] - 2026-12-25
 
 ### Fixed
