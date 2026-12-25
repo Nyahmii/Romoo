@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - Moonlight (dark mode) now covers every page, card, form, chart and the lock and welcome screens. Typed text was invisible in forms before
+- Medications set to "every X days" were missing from Today's Medications, Stats and the widget
+- The day streak no longer drops to 0 each morning before you check in
 - Opening Sleep in History crashed the app when a log was made of sleep blocks
 - Stats counted those same sleep logs as 0 hours
 - The home-screen widget never received data

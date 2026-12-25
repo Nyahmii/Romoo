@@ -1,3 +1,4 @@
+import { checkInStreak, isMedDue } from '../utils/due';
 import { sleepHours } from '../utils/sleep';
 import { useState } from 'react';
 import {
@@ -19,25 +20,15 @@ import {
 } from 'recharts';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
-type Freq = 'daily' | 'weekly' | 'biweekly' | 'monthly';
-interface Med { id: string; name: string; emoji: string; dose: string; pillsLeft: number | null; refillAt: number; start: string; end: string; freq: Freq; times: string[]; weekdays: number[]; monthDay: number; remind: boolean; note: string; }
+type Freq = 'daily' | 'weekly' | 'biweekly' | 'monthly' | 'interval';
+interface Med { id: string; name: string; emoji: string; dose: string; pillsLeft: number | null; refillAt: number; start: string; end: string; freq: Freq; times: string[]; weekdays: number[]; monthDay: number; intervalDays?: number; remind: boolean; note: string; }
 interface Intake { medId: string; date: string; time: string; status: 'taken' | 'skipped'; note: string; }
 interface TreeNode { id: string; title: string; status: string; children: TreeNode[]; }
 interface GoalRoot extends TreeNode { board: string; }
 const pad = (n: number) => String(n).padStart(2, '0');
 const fmt = (d: Date) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
-const parse = (s: string) => { const p = s.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]); };
 const dim = (y: number, m: number) => new Date(y, m + 1, 0).getDate();
 const load = <T,>(k: string, f: T): T => { try { const v = localStorage.getItem(k); return v ? (JSON.parse(v) as T) : f; } catch { return f; } };
-function scheduledOn(m: Med, s: string): boolean {
-  if (s < m.start || (m.end && s > m.end)) return false;
-  const d = parse(s);
-  if (m.freq === 'daily') return true;
-  if (m.freq === 'monthly') return d.getDate() === Math.min(m.monthDay, dim(d.getFullYear(), d.getMonth()));
-  if (!m.weekdays.includes(d.getDay())) return false;
-  if (m.freq === 'weekly') return true;
-  return Math.floor((d.getTime() - parse(m.start).getTime()) / 604800000) % 2 === 0;
-}
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const MOOD_COLORS: Record<string, string> = { great: '#4ade80', good: '#34d399', okay: '#facc15', low: '#fb923c', bad: '#f87171' };
 const WEIGHT: Record<string, number> = { unknown: 0, learning: 0.5, known: 1 };
@@ -115,7 +106,7 @@ export default function StatsPage() {
   const medMonth = MONTHS.map((name, mi) => {
     let sched = 0, taken = 0;
     const last = (year === nowY && mi === now.getMonth()) ? now.getDate() : (year > nowY ? 0 : dim(year, mi));
-    for (let d = 1; d <= last; d++) { const s = fmt(new Date(year, mi, d)); meds.forEach(m => { if (!scheduledOn(m, s)) return; m.times.forEach(t => { sched++; if (get(m.id, s, t)?.status === 'taken') taken++; }); }); }
+    for (let d = 1; d <= last; d++) { const s = fmt(new Date(year, mi, d)); meds.forEach(m => { if (!isMedDue(m, s)) return; m.times.forEach(t => { sched++; if (get(m.id, s, t)?.status === 'taken') taken++; }); }); }
     ySched += sched; yTaken += taken;
     return { name, pct: sched ? Math.round((100 * taken) / sched) : 0 };
   });
@@ -135,7 +126,7 @@ export default function StatsPage() {
   const trickCats = trickRoots.map(r => ({ name: r.title.length > 12 ? r.title.slice(0, 12) + '…' : r.title, value: countKnown(r) })).filter(x => x.value > 0);
   const learnedTotal = trickRoots.reduce((a, r) => a + countKnown(r), 0);
   const activeGoals = goalRoots.filter(r => r.board === 'active');
-  const streak = (() => { let c = 0; for (let i = 0; ; i++) { const s = fmt(new Date(Date.now() - i * 86400000)); if (checkIns.some(x => x.date === s)) c++; else break; } return c; })();
+  const streak = checkInStreak(checkIns);
   const heatCells = (() => {
     const start = new Date(year, 0, 1);
     const offset = (start.getDay() + 6) % 7;
@@ -146,7 +137,7 @@ export default function StatsPage() {
     return cells;
   })();
   const heatVal = (s: string) => {
-    const dayMeds = meds.filter(m => scheduledOn(m, s));
+    const dayMeds = meds.filter(m => isMedDue(m, s));
     return (checkIns.some(c => c.date === s) ? 1 : 0) + (movements.some(m => m.date === s) ? 1 : 0) + (dayMeds.length && dayMeds.every(m => m.times.every(t => get(m.id, s, t)?.status === 'taken')) ? 1 : 0);
   };
   const heatCls = (v: number) => (v === 0 ? 'bg-gray-100' : v === 1 ? 'bg-teal-200' : v === 2 ? 'bg-teal-400' : 'bg-teal-600');

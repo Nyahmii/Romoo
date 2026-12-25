@@ -1,6 +1,10 @@
 # 🦦 ROMO — Your Wellness Companion
 
 <p align="center">
+  <img src="docs/screenshots/hero.png" alt="ROMO's home screen, yearly scoreboard and dark mode on three phones">
+</p>
+
+<p align="center">
   <i>A cozy little otter for your habits, sleep, movement, goals, meds & meals.<br>
   Everything lives <b>only on your device</b> — no accounts, no servers, no tracking, no AI. 💛</i>
 </p>
@@ -25,24 +29,41 @@
 
 ---
 
-### 📸 A Peek at Romo 🦦
-
-> Your wellness otter, in action — habits, meds, meals & stats, all on-device.
+## 📸 A Peek at Romo
 
 <table>
   <tr>
-    <td align="center"><h4>📊 Year-at-a-Glance Stats</h4><img src="docs/screenshots/Screenshot_20261112_134559_ROMO.jpg" width="260" alt="Stats scoreboard"></td>
-    <td align="center"><h4>🔒 Profile &amp; Security</h4><img src="docs/screenshots/Screenshot_20261112_134614_ROMO.jpg" width="260" alt="Settings profile"></td>
-    <td align="center"><h4>💾 Backup &amp; Danger Zone</h4><img src="docs/screenshots/Screenshot_20261112_134630_ROMO.jpg" width="260" alt="Data management"></td>
+    <td align="center"><h4>🌤️ Daily Check-In</h4><img src="docs/screenshots/checkin.png" width="260" alt="Check-in form with mood, energy and gratitude"></td>
+    <td align="center"><h4>💊 Medications</h4><img src="docs/screenshots/meds.png" width="260" alt="Medication calendar with today's doses and a refill alert"></td>
+    <td align="center"><h4>🎯 Goals Board</h4><img src="docs/screenshots/goals.png" width="260" alt="Goals with progress bars and smaller steps"></td>
   </tr>
   <tr>
-    <td align="center"><h4>🔄 In-App Updates</h4><img src="docs/screenshots/Screenshot_20261112_134633_ROMO.jpg" width="260" alt="App updates"></td>
-    <td align="center"><h4>🛹 Trick Flow Tree</h4><img src="docs/screenshots/Screenshot_20261112_134608_ROMO.jpg" width="260" alt="Trick library"></td>
-    <td align="center"><h4>💊 Medication Tracking</h4><img src="docs/screenshots/Screenshot_20261112_134523_ROMO.jpg" width="260" alt="Medication Tracking"></td>
+    <td align="center"><h4>😴 Sleep History</h4><img src="docs/screenshots/sleep.png" width="260" alt="List of nights with bedtime, wake time and hours slept"></td>
+    <td align="center"><h4>📊 Stats</h4><img src="docs/screenshots/charts.png" width="260" alt="Charts of sleep and movement by month"></td>
+    <td align="center"><h4>🛹 Trick Flow Tree</h4><img src="docs/screenshots/tricks.png" width="260" alt="Tricks branching into smaller skills"></td>
   </tr>
 </table>
 
-<p align="center">🐾 ─ 🦦 ─ 🐾</p>
+<p align="center"><sub>Everything shown is made-up sample data.</sub></p>
+
+### 🎨 Four Themes
+
+<p align="center"><img src="docs/screenshots/themes.png" alt="The Romo Classic, Sakura, Ocean and Moonlight themes side by side"></p>
+
+Pick one in **Settings → ROMO Theme**. Moonlight is the dark mode, and it covers the whole app from v1.10.6.
+
+---
+
+## 🔒 Free and Private, Always
+
+- **Free:** no ads, subscriptions or paid features, and the code is open source (MIT).
+- **Private:** your check-ins, meds, sleep and goals are saved on your phone. There is no account, and nothing you log is sent anywhere.
+- **Yours:** export a backup whenever you like. The file isn't encrypted and includes your PIN, so keep it somewhere private.
+
+Romo goes online for two things only:
+
+- **Recipes** (off until you turn it on): your search goes to TheMealDB, DummyJSON or Wikibooks. Recipe links are opened to read the recipe.
+- **Updates:** Romo asks GitHub if there is a newer version when it opens.
 
 ---
 
@@ -51,11 +72,11 @@
 **Get the APK here → [ROMO Releases](https://github.com/Nyahmii/Romoo/releases)** 🦶
 
 1. Open the link above and click the **newest release** (top of the list).
-2. Under **Assets**, tap **`app-release.apk`** to download it.
+2. Under **Assets**, tap the file ending in **`.apk`** to download it.
 3. Open the downloaded file on your phone and install it (allow "install from unknown sources" if asked).
 
-### 🔄 Updating the app (over-the-air)
-No need to re-download every time — Romo updates itself:
+### 🔄 Updating the app
+Romo tells you when there's a new version. You can also check yourself:
 
 1. Open Romo.
 2. Go to **Settings** (bottom-right tab).
@@ -73,10 +94,12 @@ Your check-ins, meds, recipes & goals stay safe through every update. 💛
 - 😴 **Sleep tracker** — including interrupted / multi-block nights
 - 🏃 **Movement tracker** — walks, yoga, dance, stretching
 - 🎯 **Goals** — a tidy board (Active / On Hold / Done) with nested tasks
-- 💊 **Medications** — daily, every‑X‑days, weekly, bi‑weekly or monthly schedules, with reminders & refill alerts
+- 💊 **Medications** — daily, every‑X‑days, weekly, bi‑weekly or monthly, with reminders & refill alerts
 - 🍽️ **Recipes** — search open sources, filter by diet (🌱 vegan · 🥦 vegetarian · 🌾 gluten‑free · 🥛 dairy‑free · 🥜 nut‑free · 🥚 egg‑free), or import any recipe link ad‑free into your personal Recipe Box
 - 📈 **Stats** — charts for mood, sleep, movement & med adherence
-- 🔐 **Privacy** — optional PIN lock + JSON backup export/import
+- 🛹 **Tricks** — branch any skill into smaller ones and tick them off
+- 📱 **Home-screen widget** — your streak, goals and meds at a glance
+- 🔐 **Privacy** — optional PIN lock, plus backup and restore
 
 ---
 
@@ -118,7 +141,7 @@ npm run build    # production build
 
 ## 🤝 Contributing
 
-Fork → branch → commit → pull request. Ideas welcome: more diet tags, dark mode, CSV export, more affirmations. 🐾
+Fork → branch → commit → pull request. Ideas welcome: more diet tags, CSV export, more affirmations. 🐾
 
 ## 📝 License
 

@@ -1,17 +1,16 @@
 import { useState } from 'react';
 import type { DailyCheckIn, SleepLog, Movement } from '../types';
 import { getDailyAffirmation } from '../data/affirmations';
+import { checkInStreak, isMedDue } from '../utils/due';
 import { format } from 'date-fns';
 import { Moon, Heart, Zap, Pill, Check, Plus, Trash2 } from 'lucide-react';
 
-type Freq = 'daily' | 'weekly' | 'biweekly' | 'monthly';
-interface Med { id: string; name: string; emoji: string; dose: string; pillsLeft: number | null; refillAt: number; start: string; end: string; freq: Freq; times: string[]; weekdays: number[]; monthDay: number; remind: boolean; note: string; }
+type Freq = 'daily' | 'weekly' | 'biweekly' | 'monthly' | 'interval';
+interface Med { id: string; name: string; emoji: string; dose: string; pillsLeft: number | null; refillAt: number; start: string; end: string; freq: Freq; times: string[]; weekdays: number[]; monthDay: number; intervalDays?: number; remind: boolean; note: string; }
 interface Intake { medId: string; date: string; time: string; status: 'taken' | 'skipped'; note: string; }
 
 const pad = (n: number) => String(n).padStart(2, '0');
 const fmt = (d: Date) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
-const parse = (s: string) => { const p = s.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]); };
-const dim = (y: number, m: number) => new Date(y, m + 1, 0).getDate();
 const TODAY = () => fmt(new Date());
 
 interface DashboardProps {
@@ -132,27 +131,10 @@ export default function Dashboard({ checkIns, setCheckIns, sleepLogs, setSleepLo
     setMovementNotes('');
   };
 
-  const streak = (() => {
-    let count = 0;
-    const sorted = [...checkIns].sort((a, b) => b.date.localeCompare(a.date));
-    for (let i = 0; i < sorted.length; i++) {
-      const expected = format(new Date(Date.now() - i * 86400000), 'yyyy-MM-dd');
-      if (sorted[i]?.date === expected) count++;
-      else break;
-    }
-    return count;
-  })();
+  const streak = checkInStreak(checkIns);
 
   // Meds Logic
-  const todayMeds = meds.filter(m => {
-    if (today < m.start || (m.end && today > m.end)) return false;
-    const d = parse(today);
-    if (m.freq === 'daily') return true;
-    if (m.freq === 'monthly') return d.getDate() === Math.min(m.monthDay, dim(d.getFullYear(), d.getMonth()));
-    if (!m.weekdays.includes(d.getDay())) return false;
-    if (m.freq === 'weekly') return true;
-    return Math.floor((d.getTime() - parse(m.start).getTime()) / 604800000) % 2 === 0;
-  });
+  const todayMeds = meds.filter(m => isMedDue(m, today));
 
   const toggleMedStatus = (m: Med, time: string, status: 'taken' | 'skipped' | null) => {
     const old = intakes.find(i => i.medId === m.id && i.date === today && i.time === time);
