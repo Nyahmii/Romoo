@@ -59,8 +59,11 @@ jobs:
           cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/ROMO.apk"
           echo "signed=true" >> $GITHUB_OUTPUT
         else
-          ./gradlew assembleDebug
-          cp app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/ROMO.apk"
+          # A throwaway key, so this checks the same release build that ./release.sh makes.
+          export ROMO_KEYSTORE="$RUNNER_TEMP/test.keystore" ROMO_STORE_PW=test-only ROMO_KEY_PW=test-only
+          keytool -genkeypair -keystore "$ROMO_KEYSTORE" -storepass test-only -keypass test-only -alias romo -keyalg RSA -keysize 2048 -validity 30 -dname CN=test
+          ./gradlew assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/ROMO.apk"
           echo "signed=false" >> $GITHUB_OUTPUT
         fi
 

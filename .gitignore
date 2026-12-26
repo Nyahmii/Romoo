@@ -55,3 +55,6 @@ desktop.ini
 capacitor.config.local.ts
 .next/
 *.keystore
+
+# Built apps
+ROMO-v*.apk

@@ -121,10 +121,10 @@ cd android && ./gradlew assembleDebug
 # → android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-**Signed release APK (needed for OTA updates):** keep your keystore *outside* the repo and point Gradle at it with environment variables (`ROMO_STORE_PW`, `ROMO_KEY_PW`), then:
+**Signed release APK (needed to update installed copies):** on Linux or Mac, this pulls everything together, asks for your key's password, and checks the result was signed with ROMO's own key:
 ```bash
-cd android && ./gradlew assembleRelease
-# → android/app/build/outputs/apk/release/app-release.apk
+./release.sh
+# → ROMO-v<version>.apk
 ```
 ⚠️ Always sign releases with the **same keystore** and raise the **versionCode**, or phones won't accept the update.
 
