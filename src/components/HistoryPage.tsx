@@ -1,30 +1,33 @@
 import { useState } from 'react';
-import { DailyCheckIn, SleepLog, Movement, Goal, Hobby } from '../types';
+import { DailyCheckIn, SleepLog, Movement, Goal, Hobby, ShowerLog } from '../types';
+import { SHOWER_ITEMS } from '../utils/showers';
 import { format, parseISO } from 'date-fns';
 import { sleepHours } from '../utils/sleep';
-import { Clock, Heart, Moon, Zap, Target } from 'lucide-react';
+import { Clock, Heart, Moon, Zap, Target, Droplets } from 'lucide-react';
 
 interface HistoryPageProps {
   checkIns: DailyCheckIn[];
   sleepLogs: SleepLog[];
   movements: Movement[];
+  showers: ShowerLog[];
   goals: Goal[];
   hobbies: Hobby[];
 }
 
-type HistoryTab = 'checkins' | 'sleep' | 'movement' | 'goals';
+type HistoryTab = 'checkins' | 'sleep' | 'movement' | 'showers' | 'goals';
 
 const moodEmojis: Record<string, string> = {
   great: '😄', good: '😊', okay: '😐', low: '😔', bad: '😢'
 };
 
-export default function HistoryPage({ checkIns, sleepLogs, movements, goals }: HistoryPageProps) {
+export default function HistoryPage({ checkIns, sleepLogs, movements, showers, goals }: HistoryPageProps) {
   const [activeTab, setActiveTab] = useState<HistoryTab>('checkins');
 
   const tabs: { key: HistoryTab; label: string; icon: typeof Heart; count: number }[] = [
     { key: 'checkins', label: 'Check-Ins', icon: Heart, count: checkIns.length },
     { key: 'sleep', label: 'Sleep', icon: Moon, count: sleepLogs.length },
     { key: 'movement', label: 'Movement', icon: Zap, count: movements.length },
+    { key: 'showers', label: 'Showers', icon: Droplets, count: showers.length },
     { key: 'goals', label: 'Goals', icon: Target, count: goals.length },
   ];
 
@@ -127,6 +130,26 @@ export default function HistoryPage({ checkIns, sleepLogs, movements, goals }: H
     );
   };
 
+  const renderShowers = () => {
+    if (showers.length === 0) return <EmptyState emoji="🚿" message="No showers yet. Check them off on Home!" />;
+    return (
+      <div className="space-y-3">
+        {showers.map(s => (
+          <div key={s.date} className="bg-white rounded-xl p-4 border border-gray-100 shadow-sm">
+            <p className="text-sm text-gray-400 mb-2">{format(parseISO(s.date), 'EEEE, MMM d, yyyy')}</p>
+            <div className="flex flex-wrap gap-2">
+              {SHOWER_ITEMS.map(({ key, label }) => (
+                <span key={key} className={`text-xs px-2 py-1 rounded-full ${s[key] ? 'bg-teal-100 text-teal-800' : 'bg-gray-100 text-gray-500'}`}>
+                  {s[key] ? '✓' : '○'} {label}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    );
+  };
+
   const renderGoals = () => {
     if (goals.length === 0) return <EmptyState emoji="🎯" message="No goals set yet. Create your first goal!" />;
     return (
@@ -179,6 +202,7 @@ export default function HistoryPage({ checkIns, sleepLogs, movements, goals }: H
           <button
             key={tab.key}
             onClick={() => setActiveTab(tab.key)}
+            aria-label={tab.label}
             className={`flex-1 flex items-center justify-center gap-1 py-2 rounded-lg text-xs font-medium transition ${
               activeTab === tab.key ? 'bg-white text-gray-800 shadow-sm' : 'text-gray-500'
             }`}
@@ -194,6 +218,7 @@ export default function HistoryPage({ checkIns, sleepLogs, movements, goals }: H
       {activeTab === 'checkins' && renderCheckIns()}
       {activeTab === 'sleep' && renderSleep()}
       {activeTab === 'movement' && renderMovement()}
+      {activeTab === 'showers' && renderShowers()}
       {activeTab === 'goals' && renderGoals()}
     </div>
   );

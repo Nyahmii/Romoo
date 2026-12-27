@@ -5,6 +5,12 @@ All notable changes to ROMO will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.13.0] - 2026-12-27
+
+### Added
+- Shower checklist in the Daily Check-In: shower, body wash, hair wash and face wash. It saves on each tap, and yesterday can be filled in too
+- Showers in Stats (yearly totals and a chart per month) and in History
+
 ## [1.12.0] - 2026-12-25
 
 ### Added

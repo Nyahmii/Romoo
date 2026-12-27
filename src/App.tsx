@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocalStorage } from './hooks/useLocalStorage';
-import { Page, UserProfile, DailyCheckIn, SleepLog, Goal, Hobby, Movement } from './types';
+import { Page, UserProfile, DailyCheckIn, SleepLog, Goal, Hobby, Movement, ShowerLog } from './types';
 import Layout from './components/Layout';
 import Dashboard from './components/Dashboard';
 import GoalsPage from './components/GoalsPage';
@@ -13,6 +13,7 @@ import TrickLibraryPage from './components/TrickLibraryPage';
 import StatsPage from './components/StatsPage';
 import Onboarding from './components/Onboarding';
 import LockScreen from './components/LockScreen';
+import { SHOWERS_KEY } from './utils/showers';
 import BackupReminder from './components/BackupReminder';
 import { hasPin } from './services/appLock';
 import { syncWidget } from './services/widgetSync';
@@ -37,6 +38,7 @@ export default function App() {
   const [goals, setGoals] = useLocalStorage<Goal[]>('romo-goals', []);
   const [hobbies, setHobbies] = useLocalStorage<Hobby[]>('romo-hobbies', []);
   const [movements, setMovements] = useLocalStorage<Movement[]>('romo-movements', []);
+  const [showers, setShowers] = useLocalStorage<ShowerLog[]>(SHOWERS_KEY, []);
   
   const [meds, setMeds] = useLocalStorage<Med[]>('romo-meds-v2', []);
   const [intakes, setIntakes] = useLocalStorage<Intake[]>('romo-intakes-v2', []);
@@ -92,6 +94,8 @@ export default function App() {
             setSleepLogs={setSleepLogs}
             movements={movements}
             setMovements={setMovements}
+            showers={showers}
+            setShowers={setShowers}
             profileName={profile.name}
             meds={meds}
             setMeds={setMeds}
@@ -109,6 +113,7 @@ export default function App() {
             checkIns={checkIns}
             sleepLogs={sleepLogs}
             movements={movements}
+            showers={showers}
             goals={goals}
             hobbies={hobbies}
           />

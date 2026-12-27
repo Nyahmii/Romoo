@@ -1,5 +1,7 @@
 import { checkInStreak, isMedDue } from '../utils/due';
 import { sleepHours } from '../utils/sleep';
+import { SHOWERS_KEY, SHOWER_ITEMS, showerCounts } from '../utils/showers';
+import type { ShowerLog } from '../types';
 import { useState } from 'react';
 import {
   ResponsiveContainer,
@@ -99,6 +101,7 @@ export default function StatsPage() {
   const sleepLogs = load<any[]>('romo-sleep', []);
   const movements = load<any[]>('romo-movements', []);
   const goalRoots = load<GoalRoot[]>('romo-goals-board', []);
+  const showers = load<ShowerLog[]>(SHOWERS_KEY, []);
   const trickRoots = load<TreeNode[]>('romo-trick-tree', []);
   const get = (id: string, d: string, t: string) => intakes.find(i => i.medId === id && i.date === d && i.time === t);
   const yPrefix = String(year);
@@ -122,6 +125,8 @@ export default function StatsPage() {
   });
   const moveMonth = MONTHS.map((name, mi) => ({ name, minutes: movements.filter(m => m.date && m.date.startsWith(yPrefix + '-' + pad(mi + 1))).reduce((a, m) => a + (m.duration || 0), 0) }));
   const moveByType = ['stretch', 'walk', 'yoga', 'dance', 'other'].map(t => ({ name: t, minutes: movements.filter(m => m.date && m.date.startsWith(yPrefix) && m.type === t).reduce((a, m) => a + (m.duration || 0), 0) }));
+  const showerYear = showerCounts(showers, yPrefix);
+  const showerMonth = MONTHS.map((name, mi) => ({ name, ...showerCounts(showers, yPrefix + '-' + pad(mi + 1)) }));
   const moodCounts = ['great', 'good', 'okay', 'low', 'bad'].map(mood => ({ name: mood, value: checkIns.filter(c => c.mood === mood && c.date && c.date.startsWith(yPrefix)).length })).filter(x => x.value > 0);
   const trickCats = trickRoots.map(r => ({ name: r.title.length > 12 ? r.title.slice(0, 12) + '…' : r.title, value: countKnown(r) })).filter(x => x.value > 0);
   const learnedTotal = trickRoots.reduce((a, r) => a + countKnown(r), 0);
@@ -167,7 +172,7 @@ export default function StatsPage() {
           <h2 className="text-lg font-semibold text-teal-800">📊 Scoreboard — {year}</h2>
           <button onClick={() => setYear(y => Math.min(nowY, y + 1))} className={'text-teal-600 ' + (year >= nowY ? 'opacity-30' : '')}><ChevronRight size={20} /></button>
         </div>
-        <p className="text-xs text-teal-700 mt-1">Your whole year at a glance — goals, habits, sleep, movement & meds.</p>
+        <p className="text-xs text-teal-700 mt-1">Your whole year at a glance — goals, habits, sleep, movement, meds & showers.</p>
       </div>
       <div className="grid grid-cols-4 gap-2">
         <div className="bg-white rounded-xl p-3 text-center shadow-sm border border-gray-100"><p className="text-lg font-bold text-rose-500">{yearPct}%</p><p className="text-[10px] text-gray-500">Meds taken</p></div>
@@ -252,6 +257,29 @@ export default function StatsPage() {
                 maxBarSize={24}
                 animationDuration={800}
               />
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+      </Card>
+      <Card title="🚿 Showers per month">
+        <div className="grid grid-cols-4 gap-2 mb-3 text-center">
+          {SHOWER_ITEMS.map(({ key, plural }) => (
+            <div key={key}>
+              <p className="text-lg font-bold text-teal-600">{showerYear[key]}</p>
+              <p className="text-[10px] text-gray-500">{plural}</p>
+            </div>
+          ))}
+        </div>
+        <div className="h-52">
+          <ResponsiveContainer>
+            <BarChart data={showerMonth} margin={{ top: 10, right: 8, left: -20, bottom: 0 }} barGap={1}>
+              <ChartGrid />
+              <XAxis dataKey="name" tick={{ fontSize: 10 }} axisLine={false} tickLine={false} />
+              <YAxis allowDecimals={false} tick={{ fontSize: 10 }} axisLine={false} tickLine={false} />
+              <Tooltip content={<RomoTooltip />} />
+              <Legend wrapperStyle={{ fontSize: 10 }} />
+              <Bar dataKey="shower" name="Showers" fill={CHART.teal} radius={[6, 6, 2, 2]} maxBarSize={12} />
+              <Bar dataKey="hair" name="Hair washes" fill={CHART.lavender} radius={[6, 6, 2, 2]} maxBarSize={12} />
             </BarChart>
           </ResponsiveContainer>
         </div>

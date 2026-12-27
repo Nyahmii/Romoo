@@ -144,7 +144,7 @@ export default function SettingsPage({ profile, setProfile, setCheckIns, setSlee
         <h2 className="font-semibold text-red-600 flex items-center gap-2 mb-4"><AlertTriangle size={18} /> Danger Zone</h2>
         {showResetConfirm ? (
           <div className="space-y-3">
-            <p className="text-sm text-gray-600">This will permanently delete your profile, medications, medication history, check-ins, sleep logs, goals, tricks, recipes, activity data, preferences, and other local ROMO data. Export a backup first if you may want to restore it.</p>
+            <p className="text-sm text-gray-600">This will permanently delete your profile, medications, medication history, check-ins, sleep logs, showers, goals, tricks, recipes, activity data, preferences, and other local ROMO data. Export a backup first if you may want to restore it.</p>
             <div className="flex gap-2">
               <button onClick={handleResetAll} className="flex-1 bg-red-500 text-white py-2 rounded-xl text-sm font-medium hover:bg-red-600 transition">Yes, Delete Everything</button>
               <button onClick={() => setShowResetConfirm(false)} className="flex-1 border border-gray-200 py-2 rounded-xl text-sm text-gray-600 hover:bg-gray-50 transition">Cancel</button>

@@ -81,6 +81,14 @@ export interface Recipe {
   emoji: string;
 }
 
+export interface ShowerLog {
+  date: string;
+  shower: boolean;
+  body: boolean;
+  hair: boolean;
+  face: boolean;
+}
+
 export interface UserProfile {
   name: string;
   hasCompletedOnboarding: boolean;

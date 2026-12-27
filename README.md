@@ -91,12 +91,13 @@ Your check-ins, meds, recipes & goals stay safe through every update. 💛
 ## ✨ What Romo Does
 
 - 🌤️ **Daily check-ins** — mood, energy, gratitude & little notes
+- 🚿 **Shower checklist** — shower, body, hair and face, ticked off in your check-in
 - 😴 **Sleep tracker** — including interrupted / multi-block nights
 - 🏃 **Movement tracker** — walks, yoga, dance, stretching
 - 🎯 **Goals** — a tidy board (Active / On Hold / Done) with nested tasks
 - 💊 **Medications** — daily, every‑X‑days, weekly, bi‑weekly or monthly, with reminders & refill alerts
 - 🍽️ **Recipes** — search open sources, filter by diet (🌱 vegan · 🥦 vegetarian · 🌾 gluten‑free · 🥛 dairy‑free · 🥜 nut‑free · 🥚 egg‑free), or import any recipe link ad‑free into your personal Recipe Box
-- 📈 **Stats** — charts for mood, sleep, movement & med adherence
+- 📈 **Stats** — charts for mood, sleep, showers, movement & med adherence
 - 🛹 **Tricks** — branch any skill into smaller ones and tick them off
 - 📱 **Home-screen widget** — your streak, goals and meds at a glance
 - 🔐 **Privacy** — optional PIN, fingerprint or face unlock, plus encrypted backups

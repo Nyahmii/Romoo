@@ -17,7 +17,7 @@ export const snoozeBackup = () => update({ snoozedUntil: Date.now() + 7 * DAY })
 
 /** How much there is to lose, so a brand-new app doesn't nag. */
 const entryCount = () =>
-  ['checkins', 'sleep', 'movements', 'intakes-v2', 'teeth'].reduce((sum, name) => {
+  ['checkins', 'sleep', 'movements', 'intakes-v2', 'showers', 'teeth'].reduce((sum, name) => {
     try {
       const list = JSON.parse(localStorage.getItem('romo-' + name) ?? '[]');
       return sum + (Array.isArray(list) ? list.length : 0);
