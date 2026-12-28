@@ -81,12 +81,16 @@ export interface Recipe {
   emoji: string;
 }
 
+export interface ToothLog {
+  date: string;
+  morning: boolean;
+  evening: boolean;
+  floss: boolean;
+}
+
 export interface ShowerLog {
   date: string;
   shower: boolean;
-  body: boolean;
-  hair: boolean;
-  face: boolean;
 }
 
 export interface UserProfile {

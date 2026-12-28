@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import type { DailyCheckIn, SleepLog, Movement, ShowerLog } from '../types';
-import ShowerChecklist from './ShowerChecklist';
+import type { DailyCheckIn, SleepLog, Movement, ToothLog, ShowerLog } from '../types';
+import ShowerCard from './ShowerCard';
+import TeethCard from './TeethCard';
 import { getDailyAffirmation } from '../data/affirmations';
 import { checkInStreak, isMedDue } from '../utils/due';
 import { format } from 'date-fns';
@@ -23,6 +24,8 @@ interface DashboardProps {
   setMovements: (value: Movement[] | ((prev: Movement[]) => Movement[])) => void;
   showers: ShowerLog[];
   setShowers: (value: ShowerLog[] | ((prev: ShowerLog[]) => ShowerLog[])) => void;
+  teeth: ToothLog[];
+  setTeeth: (value: ToothLog[] | ((prev: ToothLog[]) => ToothLog[])) => void;
   profileName: string;
   meds: Med[];
   setMeds: (m: Med[]) => void;
@@ -38,7 +41,7 @@ const moodEmojis = {
   bad: { emoji: '😢', label: 'Bad', color: 'bg-red-100 text-red-700 border-red-200' },
 };
 
-export default function Dashboard({ checkIns, setCheckIns, sleepLogs, setSleepLogs, movements, setMovements, showers, setShowers, profileName, meds, setMeds, intakes, setIntakes }: DashboardProps) {
+export default function Dashboard({ checkIns, setCheckIns, sleepLogs, setSleepLogs, movements, setMovements, showers, setShowers, teeth, setTeeth, profileName, meds, setMeds, intakes, setIntakes }: DashboardProps) {
   const [showCheckIn, setShowCheckIn] = useState(false);
   const [showSleep, setShowSleep] = useState(false);
   const [showMovement, setShowMovement] = useState(false);
@@ -334,8 +337,6 @@ export default function Dashboard({ checkIns, setCheckIns, sleepLogs, setSleepLo
         ) : (
           <p className="text-gray-400 text-sm">Tap "+ Check In" to log how you're feeling today!</p>
         )}
-
-        <ShowerChecklist showers={showers} setShowers={setShowers} />
       </div>
 
       {/* Sleep Tracker */}
@@ -433,6 +434,10 @@ export default function Dashboard({ checkIns, setCheckIns, sleepLogs, setSleepLo
           <p className="text-gray-400 text-sm">Track your sleep to build better rest habits!</p>
         )}
       </div>
+
+      <ShowerCard showers={showers} setShowers={setShowers} />
+
+      <TeethCard teeth={teeth} setTeeth={setTeeth} />
 
       {/* Movement Tracker */}
       <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100">

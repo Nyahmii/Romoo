@@ -1,33 +1,35 @@
 import { useState } from 'react';
-import { DailyCheckIn, SleepLog, Movement, Goal, Hobby, ShowerLog } from '../types';
-import { SHOWER_ITEMS } from '../utils/showers';
+import { DailyCheckIn, SleepLog, Movement, Goal, Hobby, ToothLog, ShowerLog } from '../types';
+import { showerDays } from '../utils/showers';
 import { format, parseISO } from 'date-fns';
 import { sleepHours } from '../utils/sleep';
-import { Clock, Heart, Moon, Zap, Target, Droplets } from 'lucide-react';
+import { Clock, Heart, Moon, Zap, Target, Droplets, Smile } from 'lucide-react';
 
 interface HistoryPageProps {
   checkIns: DailyCheckIn[];
   sleepLogs: SleepLog[];
   movements: Movement[];
+  teeth: ToothLog[];
   showers: ShowerLog[];
   goals: Goal[];
   hobbies: Hobby[];
 }
 
-type HistoryTab = 'checkins' | 'sleep' | 'movement' | 'showers' | 'goals';
+type HistoryTab = 'checkins' | 'sleep' | 'movement' | 'teeth' | 'showers' | 'goals';
 
 const moodEmojis: Record<string, string> = {
   great: '😄', good: '😊', okay: '😐', low: '😔', bad: '😢'
 };
 
-export default function HistoryPage({ checkIns, sleepLogs, movements, showers, goals }: HistoryPageProps) {
+export default function HistoryPage({ checkIns, sleepLogs, movements, teeth, showers, goals }: HistoryPageProps) {
   const [activeTab, setActiveTab] = useState<HistoryTab>('checkins');
 
   const tabs: { key: HistoryTab; label: string; icon: typeof Heart; count: number }[] = [
     { key: 'checkins', label: 'Check-Ins', icon: Heart, count: checkIns.length },
     { key: 'sleep', label: 'Sleep', icon: Moon, count: sleepLogs.length },
     { key: 'movement', label: 'Movement', icon: Zap, count: movements.length },
-    { key: 'showers', label: 'Showers', icon: Droplets, count: showers.length },
+    { key: 'teeth', label: 'Teeth', icon: Smile, count: teeth.length },
+    { key: 'showers', label: 'Showers', icon: Droplets, count: showerDays(showers).length },
     { key: 'goals', label: 'Goals', icon: Target, count: goals.length },
   ];
 
@@ -130,20 +132,36 @@ export default function HistoryPage({ checkIns, sleepLogs, movements, showers, g
     );
   };
 
-  const renderShowers = () => {
-    if (showers.length === 0) return <EmptyState emoji="🚿" message="No showers yet. Check them off on Home!" />;
+  const renderTeeth = () => {
+    if (teeth.length === 0) return <EmptyState emoji="🪥" message="No brushing or flossing yet. Check it off on Home!" />;
+    const items = [['morning', 'Morning brush'], ['evening', 'Evening brush'], ['floss', 'Floss']] as const;
     return (
       <div className="space-y-3">
-        {showers.map(s => (
-          <div key={s.date} className="bg-white rounded-xl p-4 border border-gray-100 shadow-sm">
-            <p className="text-sm text-gray-400 mb-2">{format(parseISO(s.date), 'EEEE, MMM d, yyyy')}</p>
+        {teeth.map(t => (
+          <div key={t.date} className="bg-white rounded-xl p-4 border border-gray-100 shadow-sm">
+            <p className="text-sm text-gray-400 mb-2">{format(parseISO(t.date), 'EEEE, MMM d, yyyy')}</p>
             <div className="flex flex-wrap gap-2">
-              {SHOWER_ITEMS.map(({ key, label }) => (
-                <span key={key} className={`text-xs px-2 py-1 rounded-full ${s[key] ? 'bg-teal-100 text-teal-800' : 'bg-gray-100 text-gray-500'}`}>
-                  {s[key] ? '✓' : '○'} {label}
+              {items.map(([key, label]) => (
+                <span key={key} className={`text-xs px-2 py-1 rounded-full ${t[key] ? 'bg-amber-100 text-amber-800' : 'bg-gray-100 text-gray-500'}`}>
+                  {t[key] ? '✓' : '○'} {label}
                 </span>
               ))}
             </div>
+          </div>
+        ))}
+      </div>
+    );
+  };
+
+  const renderShowers = () => {
+    const days = showerDays(showers);
+    if (days.length === 0) return <EmptyState emoji="🚿" message="No showers yet. Check one off on Home!" />;
+    return (
+      <div className="space-y-3">
+        {days.map(s => (
+          <div key={s.date} className="bg-white rounded-xl p-4 border border-gray-100 shadow-sm flex items-center justify-between gap-3">
+            <p className="text-sm text-gray-400">{format(parseISO(s.date), 'EEEE, MMM d, yyyy')}</p>
+            <span className="text-xs px-2 py-1 rounded-full bg-teal-100 text-teal-800">✓ Shower</span>
           </div>
         ))}
       </div>
@@ -218,6 +236,7 @@ export default function HistoryPage({ checkIns, sleepLogs, movements, showers, g
       {activeTab === 'checkins' && renderCheckIns()}
       {activeTab === 'sleep' && renderSleep()}
       {activeTab === 'movement' && renderMovement()}
+      {activeTab === 'teeth' && renderTeeth()}
       {activeTab === 'showers' && renderShowers()}
       {activeTab === 'goals' && renderGoals()}
     </div>
