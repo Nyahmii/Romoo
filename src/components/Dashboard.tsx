@@ -539,7 +539,7 @@ export default function Dashboard({ checkIns, setCheckIns, sleepLogs, setSleepLo
           <div>
             <p className="text-teal-800 font-medium text-sm">Romo's Tip</p>
             <p className="text-teal-700 text-sm mt-0.5">
-              {todayCheckIn ? "Great job checking in today! Remember to take breaks and stay hydrated 💧" : "Start your day with a check-in — it only takes a minute and helps you stay mindful! 🌟"}
+              {todayCheckIn ? "Great job checking in today! Remember to take breaks and stay hydrated 💧" : "Start your day with a check-in! It only takes a minute and helps you stay mindful. 🌟"}
             </p>
           </div>
         </div>

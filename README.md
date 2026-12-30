@@ -1,4 +1,4 @@
-# 🦦 ROMO — Your Wellness Companion
+# 🦦 ROMO: Your Wellness Companion
 
 <p align="center">
   <img src="docs/screenshots/hero.png" alt="ROMO's home screen, yearly scoreboard and dark mode on three phones">
@@ -6,7 +6,7 @@
 
 <p align="center">
   <i>A cozy little otter for your habits, sleep, movement, goals, meds & meals.<br>
-  Everything lives <b>only on your device</b> — no accounts, no servers, no tracking, no AI. 💛</i>
+  Everything lives <b>only on your device</b>: no accounts, no servers, no tracking, no AI. 💛</i>
 </p>
 
 <p align="center">
@@ -90,18 +90,18 @@ Your check-ins, meds, recipes & goals stay safe through every update. 💛
 
 ## ✨ What Romo Does
 
-- 🌤️ **Daily check-ins** — mood, energy, gratitude & little notes
-- 🚿 **Showers** — one tap a day
-- 🪥 **Teeth** — brush twice, floss once, checked off each day
-- 😴 **Sleep tracker** — including interrupted / multi-block nights
-- 🏃 **Movement tracker** — walks, yoga, dance, stretching
-- 🎯 **Goals** — a tidy board (Active / On Hold / Done) with nested tasks
-- 💊 **Medications** — daily, every‑X‑days, weekly, bi‑weekly or monthly, with reminders & refill alerts
-- 🍽️ **Recipes** — search open sources, filter by diet (🌱 vegan · 🥦 vegetarian · 🌾 gluten‑free · 🥛 dairy‑free · 🥜 nut‑free · 🥚 egg‑free), or import any recipe link ad‑free into your personal Recipe Box
-- 📈 **Stats** — charts for mood, sleep, teeth, showers, movement & med adherence
-- 🛹 **Tricks** — branch any skill into smaller ones and tick them off
-- 📱 **Home-screen widget** — your streak, goals and meds at a glance
-- 🔐 **Privacy** — optional PIN, fingerprint or face unlock, plus encrypted backups
+- 🌤️ **Daily check-ins:** mood, energy, gratitude & little notes
+- 🚿 **Showers:** one tap a day
+- 🪥 **Teeth:** brush twice, floss once, checked off each day
+- 😴 **Sleep tracker:** including interrupted / multi-block nights
+- 🏃 **Movement tracker:** walks, yoga, dance, stretching
+- 🎯 **Goals:** a tidy board (Active / On Hold / Done) with nested tasks
+- 💊 **Medications:** daily, every‑X‑days, weekly, bi‑weekly or monthly, with reminders & refill alerts
+- 🍽️ **Recipes:** search open sources, filter by diet (🌱 vegan · 🥦 vegetarian · 🌾 gluten‑free · 🥛 dairy‑free · 🥜 nut‑free · 🥚 egg‑free), or import any recipe link ad‑free into your personal Recipe Box
+- 📈 **Stats:** charts for mood, sleep, teeth, showers, movement & med adherence
+- 🛹 **Tricks:** branch any skill into smaller ones and tick them off
+- 📱 **Home-screen widget:** your streak, goals and meds at a glance
+- 🔐 **Privacy:** optional PIN, fingerprint or face unlock, plus encrypted backups
 
 ---
 
@@ -147,11 +147,11 @@ Fork → branch → commit → pull request. Ideas welcome: more diet tags, CSV 
 
 ## 📝 License
 
-MIT — see [LICENSE](./LICENSE).
+MIT (see [LICENSE](./LICENSE)).
 
 ---
 
 ## 🦦 About Romo
-Romo is more than an app — it's your friendly otter on your wellness journey: habits, goals, meds, meals, and stats, all kept privately on your device.
+Romo is more than an app; it's your friendly otter on your wellness journey: habits, goals, meds, meals, and stats, all kept privately on your device.
 
 **Progress, not perfection. You're doing amazing!** 💛

@@ -123,7 +123,7 @@ export default function GoalsPage() {
           </div>
         );
       })}
-      {roots.filter(r => r.board === tab).length === 0 && <p className="text-gray-400 text-sm text-center py-6">Nothing in this column — add a goal above! 🌱</p>}
+      {roots.filter(r => r.board === tab).length === 0 && <p className="text-gray-400 text-sm text-center py-6">Nothing in this column yet. Add a goal above! 🌱</p>}
     </div>
   );
 }

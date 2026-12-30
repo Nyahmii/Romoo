@@ -95,7 +95,7 @@ export default function GoalTree({ storageKey, title, onChange }: { storageKey: 
           <button onClick={() => submitAdd(null)} className="text-teal-600 text-sm font-medium">add</button>
         </div>
       )}
-      {roots.length === 0 && adding !== 'root' && <p className="text-gray-400 text-xs py-2">Nothing here yet — add your first goal and branch it up to 10 levels deep!</p>}
+      {roots.length === 0 && adding !== 'root' && <p className="text-gray-400 text-xs py-2">Nothing here yet. Add your first goal and branch it up to 10 levels deep!</p>}
       {roots.map(r => renderNode(r, 0))}
     </div>
   );

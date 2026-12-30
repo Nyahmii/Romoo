@@ -18,13 +18,13 @@ export default function TrickLibraryPage() {
   return (
     <div className="space-y-4">
       <div className="bg-gradient-to-r from-teal-100 to-cyan-100 rounded-2xl p-5 border border-teal-200">
-        <h2 className="text-lg font-semibold text-teal-800">🛹 Trick Library — Flow Tree</h2>
+        <h2 className="text-lg font-semibold text-teal-800">🛹 Trick Library: Flow Tree</h2>
         <p className="text-xs text-teal-700 mt-1">Branch your tricks up to 10 levels deep. Scratch one off and it lands in your Learned shelf below!</p>
       </div>
       <GoalTree storageKey="romo-trick-tree" title="Trick Goals" onChange={() => setTick(t => t + 1)} />
       <div className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
         <h3 className="font-semibold text-gray-800 text-sm mb-2">🎓 Learned & Landed ({learned.length})</h3>
-        {learned.length === 0 && <p className="text-gray-400 text-xs py-2">Nothing learned yet — scratch tricks off the tree above and they'll collect here with their categories!</p>}
+        {learned.length === 0 && <p className="text-gray-400 text-xs py-2">Nothing learned yet. Scratch tricks off the tree above and they'll collect here with their categories!</p>}
         {learned.map((l, i) => (
           <div key={i} className="flex items-start gap-2 py-1.5 border-b border-gray-50 last:border-0">
             <span className="text-emerald-500 text-sm">✓</span>

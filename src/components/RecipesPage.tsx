@@ -292,7 +292,7 @@ export default function RecipesPage(_props?: any) {
       if (!node) { setImportError('Could not find recipe data on that page. Try a different recipe URL.'); return; }
       setPreview(normalizeRecipe(node, url, ogImage(html)));
     } catch {
-      setImportError('Could not fetch this page — some sites block automated access from desktop. It usually works on the phone build, or try another URL.');
+      setImportError('Could not fetch this page because some sites block automated access from desktop. It usually works on the phone build, or try another URL.');
     } finally { setImporting(false); }
   };
   const savePreview = () => {
@@ -330,7 +330,7 @@ export default function RecipesPage(_props?: any) {
     <div className="space-y-4">
       <div className="bg-gradient-to-r from-amber-100 to-orange-100 rounded-2xl p-5 border border-amber-200">
         <h2 className="text-lg font-semibold text-amber-800 flex items-center gap-2"><ChefHat size={18} /> Recipes</h2>
-        <p className="text-xs text-amber-700 mt-1">Three recipe databases + ad-free imports — every filter combines in one search!</p>
+        <p className="text-xs text-amber-700 mt-1">Three recipe databases + ad-free imports, with every filter combined in one search!</p>
       </div>
 
       <div className="flex gap-2">
@@ -363,11 +363,11 @@ export default function RecipesPage(_props?: any) {
                 <button key={d.key} onClick={() => { setDiet(d.key); setPage(1); }} className={'px-2.5 py-1 rounded-full text-[10px] font-medium ' + (diet === d.key ? d.on : 'bg-white text-gray-500 border border-gray-200')}>{d.label}</button>
               ))}
             </div>
-            <p className="text-[10px] text-gray-400">All filters combine: search + category + region + ingredient + diet. Diet filters are ingredient-checking helpers — always double-check labels for allergies ⚠️</p>
+            <p className="text-[10px] text-gray-400">All filters combine: search + category + region + ingredient + diet. Diet filters are ingredient-checking helpers, so always double-check labels for allergies ⚠️</p>
           </div>
 
           <div className="bg-white rounded-2xl p-4 shadow-sm border border-teal-100 space-y-2">
-            <p className="font-semibold text-gray-800 text-sm flex items-center gap-2"><Download size={14} className="text-teal-500" /> 🧼 Ad-free import — paste ANY recipe URL</p>
+            <p className="font-semibold text-gray-800 text-sm flex items-center gap-2"><Download size={14} className="text-teal-500" /> 🧼 Ad-free import: paste ANY recipe URL</p>
             <p className="text-[11px] text-gray-400">Strips ads & life stories, keeps ingredients + steps + photo. Wikibooks URLs import directly!</p>
             <div className="flex gap-2">
               <input value={importUrl} onChange={e => setImportUrl(e.target.value)} placeholder="https://…/recipes/some-dish" className="flex-1 px-3 py-2 rounded-xl border border-gray-200 text-sm" />
@@ -434,7 +434,7 @@ export default function RecipesPage(_props?: any) {
         </>
       )}
 
-      {tab === 'box' && box.length === 0 && <p className="text-center text-gray-400 text-sm py-8">Your recipe box is empty — discover recipes on the 🌐 tab and tap + to save them here! 📦</p>}
+      {tab === 'box' && box.length === 0 && <p className="text-center text-gray-400 text-sm py-8">Your recipe box is empty. Discover recipes on the 🌐 tab and tap + to save them here! 📦</p>}
       {tab === 'box' && box.map(r => (
         <div key={r.id} className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
           <div className="flex items-center justify-between">
